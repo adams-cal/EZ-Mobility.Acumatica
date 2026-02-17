@@ -1,0 +1,638 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4D116C64-8384-434D-B3E4-0E0D46713D6F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CALTaxCategory</RootNamespace>
+    <AssemblyName>CAL.TaxCategory</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Adam|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>\\vm-acumatica\Acumatica\2023-R2\23.206.0006\AC2023R2\Bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Dan|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\..\..\Acumatica\2025R1\25.101.0153\AC25101\Bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PX.AddressValidator, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AddressValidator.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AddressValidator.AvalaraRest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AddressValidator.AvalaraRest.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AddressValidator.AvalaraSoap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AddressValidator.AvalaraSoap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AddressValidator.VertexSoap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AddressValidator.VertexSoap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ApacheKafkaClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ApacheKafkaClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.ContractBased, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.ContractBased.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.ContractBased.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.ContractBased.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Mobile, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Mobile.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Mobile.Model, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Mobile.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.OData, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.OData.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.OData.v4, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.OData.v4.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Outlook, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Outlook.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Shared.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.TSBasedScreen, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.TSBasedScreen.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Web, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Web.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Api.Webhooks, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Api.Webhooks.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Archiver, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Archiver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AspNetCore, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AspNetCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AspNetCore.Abstractions, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AspNetCore.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AspNetCore3.Backport, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AspNetCore3.Backport.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AssemblyPatcher, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AssemblyPatcher.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AutocompleteGenerator.Dataset, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AutocompleteGenerator.Dataset.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AutocompleteGenerator.Model, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AutocompleteGenerator.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AutocompleteGenerator.ModelSelection, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AutocompleteGenerator.ModelSelection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AutocompleteGenerator.Scoring, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AutocompleteGenerator.Scoring.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.AutocompleteGenerator.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.AutocompleteGenerator.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.BankFeed, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.BankFeed.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.BarcodeProcessing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.BarcodeProcessing.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.BootLoader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.BootLoader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.BulkInsert, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.BulkInsert.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.BusinessProcess, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.BusinessProcess.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CarrierService, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CarrierService.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CCProcessingBase, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CCProcessingBase.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CCProcessingService, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CCProcessingService.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CloudServices, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CloudServices.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CloudServices.Abstractions, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CloudServices.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CloudServices.DocumentRecognition, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CloudServices.DocumentRecognition.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Commerce.BigCommerce, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Commerce.BigCommerce.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Commerce.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Commerce.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Commerce.Objects, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Commerce.Objects.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Commerce.Shopify, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Commerce.Shopify.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Common.Mail, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Common.Mail.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Common.Parser, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Common.Parser.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Common.Std, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Common.Std.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CR.OutlookAddIn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CR.OutlookAddIn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.CS.Contracts, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.CS.Contracts.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DacSchemaBrowser, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DacSchemaBrowser.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DacSchemaBrowser.Views, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DacSchemaBrowser.Views.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Dashboards, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Dashboards.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Dashboards.Caching, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Dashboards.Caching.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Dashboards.Widgets, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Dashboards.Widgets.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Data.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Data.AspNetCore, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Data.AspNetCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Data.BQL.Dynamic, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Data.BQL.Dynamic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Data.BQL.Fluent, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Data.BQL.Fluent.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DataSync, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DataSync.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DataSync.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DataSync.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DataSync.HubSpot, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DataSync.HubSpot.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DataSync.SendGrid, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DataSync.SendGrid.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.DbServices, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.DbServices.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.EasyPostCarrier, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.EasyPostCarrier.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Export, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Export.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ExternalCarriersHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ExternalCarriersHelper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.GIROPaymentsExport, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.GIROPaymentsExport.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.GLAnomalyDetection, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.GLAnomalyDetection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Hosting, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Hosting.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Hosting.SystemWeb, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Hosting.SystemWeb.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.IdentityServer.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.IdentityServer.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.IdentityServer.UI.Views, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.IdentityServer.UI.Views.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.LicensePolicy, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.LicensePolicy.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.LocalFileStorage, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.LocalFileStorage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Logging.Interfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Logging.Interfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Mail, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Mail.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ML, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ML.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ML.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ML.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.MongoClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.MongoClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.MySql, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.MySql.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.OAuthClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.OAuthClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.AM, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.AM.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.FS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.FS.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.Localizations.CA, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.Localizations.CA.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.Localizations.GB, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.Localizations.GB.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.PJ, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.PJ.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.PM, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.PM.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.PM.ChangeRequest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.PM.ChangeRequest.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.PM.MaterialManagement, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.PM.MaterialManagement.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Objects.PR, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Objects.PR.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Oidc.Interfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Oidc.Interfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.OidcClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.OidcClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Olap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Olap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Owin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Owin.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Owin.Interfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Owin.Interfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Payroll, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Payroll.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Payroll.WebServiceClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Payroll.WebServiceClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.PushNotifications, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.PushNotifications.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.RabbitMQClient, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.RabbitMQClient.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Reports, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Reports.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Reports.ARm, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Reports.ARm.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ResourceGovernor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ResourceGovernor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Salesforce, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Salesforce.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Scenarios, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Scenarios.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.ShipEngineCarrier, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.ShipEngineCarrier.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.SiteMap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.SiteMap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.SmsProvider.AWS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.SmsProvider.AWS.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.SmsProvider.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.SmsProvider.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.SmsProvider.Twilio, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.SmsProvider.Twilio.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.SmsProvider.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.SmsProvider.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.StampsCarrier, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.StampsCarrier.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TableStorage, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TableStorage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TaxProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TaxProvider.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TaxProvider.AvalaraRest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TaxProvider.AvalaraRest.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TaxProvider.AvalaraSoap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TaxProvider.AvalaraSoap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TaxProvider.VertexSoap, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TaxProvider.VertexSoap.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Telemetry, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Telemetry.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Telemetry.Adapter, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Telemetry.Adapter.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Telemetry.SerilogSink, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Telemetry.SerilogSink.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.TokenLogin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.TokenLogin.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.UspsCarrier, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.UspsCarrier.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.VertexService, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.VertexService.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Controls, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Controls.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Customization, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Customization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Customization.Abstractions, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Customization.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Customization.Api, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Customization.Api.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Objects, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Objects.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Site, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Site.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.Site.Pure, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.Site.Pure.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.UI.Design, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.UI.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.UI.Frameset, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.UI.Frameset.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.UI.Frameset.WebApi, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.UI.Frameset.WebApi.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PX.Web.UI.Workflow, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AcumaticaBins.25.201.213\lib\netv48\PX.Web.UI.Workflow.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SQL Script\Patch\240925.sql" />
+    <None Include="Customization Project\CAL.TaxCategory.zip" />
+    <Compile Include="Messages.cs" />
+    <Compile Include="ScreenID.cs" />
+    <Compile Include="DAC\Standalone\CALTXC_CRQuote.cs" />
+    <Compile Include="DAC\CALTXC_CROpportunity.cs" />
+    <Compile Include="DAC\Standalone\CALTXC_CROpportunity.cs" />
+    <Compile Include="DAC\CALTXC_CRQuote.cs" />
+    <Compile Include="DAC\CALTXC_FSAppointment.cs" />
+    <Compile Include="DAC\CALTXC_FSServiceOrder.cs" />
+    <Compile Include="DAC\CALTXC_SOOrder.cs" />
+    <Compile Include="DAC\CALTXC_TaxCategory.cs" />
+    <Compile Include="Graph\AppointmentEntryExt.cs" />
+    <Compile Include="Graph\OpportunityMaintExt.cs" />
+    <Compile Include="Graph\QuoteMaintExt.cs" />
+    <Compile Include="Graph\ServiceOrderEntryExt.cs" />
+    <Compile Include="Graph\SMSOOrderEntryExt.cs" />
+    <Compile Include="Graph\SMOpportunityMaint_DBoxExt.cs" />
+    <Compile Include="Graph\SOOrderEntryExt.cs" />
+    <Compile Include="Graph\TaxCategoryOpportunityMaintExt.cs" />
+    <Compile Include="HelperMethods.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="SQL Script\Table\CROpportunity.sql" />
+    <Content Include="SQL Script\Table\CRQuote.sql" />
+    <Content Include="SQL Script\Table\FSAppointment.sql" />
+    <Content Include="SQL Script\Table\FSServiceOrder.sql" />
+    <Content Include="SQL Script\Table\TaxCategory.sql" />
+    <Content Include="SQL Script\Table\SOOrder.sql" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
